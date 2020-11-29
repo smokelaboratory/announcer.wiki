@@ -50,15 +50,15 @@ val announcer = Announcer()
 ```kotlin
 data class CounterData(var counter: Int) : Announcement()
 ```
-Every data holder class should extend `Announcement` class
+* Every data holder class should extend `Announcement` class
 
 ### Registering announcements
 
 ```kotlin
 announcer.registerAnnouncement<CounterData>("unique_id", replayCount = 1)
 ```
-`replayCount` is the count of repeated history values when any listener is subscribed<br/>
-`overwrite` will overwrite old announcement with same ID
+* `replayCount` is the count of repeated history values when any listener is subscribed<br/>
+* `overwrite` will overwrite old announcement with same ID
 
 ### Subscribing a listener
 
@@ -71,27 +71,29 @@ announcer.listenAnnouncement<CounterData>(
             //get announcements
         }
 ```
-Listener will be unsubscribed automatically when the provided coroutine scope is cancelled
+* Listener will be unsubscribed automatically when the provided coroutine scope is cancelled<br/>
+* The callback code will run on the provided dispatcher thread 
 
 ### Making an Announcement
 
 ```kotlin
 announcer.announce("unique_id", CounterData(21))
 ```
+* Announcing will broadcast the provided data to all the active listeners of this announcement
 
 ### Unregistering announcements
 
 ```kotlin
 announcer.unregisterAnnouncement("unique_id")
 ```
-Unregistering an announcement will unsubscribe all its listeners forever
+* Unregistering an announcement will unsubscribe all its listeners forever
 
 ### Shut down
 
 ```kotlin
 announcer.shutDown()
 ```
-This function call will shut down the entire announcement system
+* This function call will shut down the entire announcement system
 
 ## License
 
