@@ -84,6 +84,7 @@ announcer.announce("unique_id", CounterData(21))
 ```kotlin
 announcer.unregisterAnnouncement("unique_id")
 ```
+Unregistering an announcement will unsubscribe all its listeners forever
 
 ### Shut down
 
